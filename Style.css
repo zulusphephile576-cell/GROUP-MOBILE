@@ -1,0 +1,569 @@
+﻿body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation */
+nav {
+    background: #003366;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+/* Hero & Containers */
+.home-hero {
+    height: 85vh; /* Covers 85% of the screen height */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKt8gF4QmqiWnJJbdxSQBuEkvM5BYcfqpCjw&s') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+    .home-hero h1 {
+        font-size: 4rem;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+        text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .home-hero p {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-bottom: 30px;
+    }
+
+/* Featured Welcome Section */
+.welcome-section {
+    padding: 80px 10%;
+    text-align: center;
+    background-color: white;
+}
+
+    .welcome-section h2 {
+        font-size: 2.5rem;
+        color: #003366;
+        margin-bottom: 20px;
+    }
+
+.welcome-grid {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.feature-box {
+    flex: 1;
+    min-width: 250px;
+    padding: 30px;
+    background: #f9f9f9;
+    border-top: 5px solid #ffcc00; /* Decorative yellow line */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Group Members styling for Home */
+.team-container {
+    background: #003366;
+    color: white;
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.team-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.gallery-section {
+    max-width: 1200px; /* Slightly wider for the grid */
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    /* This creates as many columns as will fit, with a minimum width of 350px each */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px; /* Spacing between cards */
+    padding-bottom: 40px;
+}
+
+/* The Individual Card (Container for Image + Text) */
+.gallery-card {
+    background: #fff;
+    border-radius: 12px; /* Smooth corners */
+    overflow: hidden; /* Keeps image inside corners */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animation timing */
+}
+
+    /* --- THE HOVER EFFECT: This makes it look "beautiful" --- */
+    .gallery-card:hover {
+        transform: translateY(-8px); /* Card lifts slightly */
+        box-shadow: 0 12px 25px rgba(0,0,0,0.2); /* Shadow becomes deeper */
+    }
+
+/* Image Container (forces all images to be the same size) */
+.card-image-wrapper {
+    width: 100%;
+    height: 250px; /* Force consistent height */
+    overflow: hidden;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This crops the image to fit without stretching */
+    display: block;
+}
+
+/* Caption Text Container (Bottom Placement) */
+.card-caption {
+    padding: 20px;
+    background: white;
+    text-align: center;
+}
+
+    .card-caption h3 {
+        margin: 0;
+        color: #003366; /* Your brand blue */
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .card-caption p {
+        margin: 5px 0 0;
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+.quick-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 60px 10%;
+    background: #111;
+}
+
+.fact-item h4 {
+    color: var(--secondary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.fact-item ul {
+    list-style: none; /* Removes basic bullets */
+}
+
+    .fact-item ul li::before {
+        content: "✦ "; /* Unique custom bullet */
+        color: var(--secondary);
+    }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: white;
+    margin-top: 40px;
+}
+/* --- Advanced About Page Styles --- */
+
+/* Floating Animation for Images */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.floating-img {
+    width: 100%;
+    border-radius: 30px;
+    border: 2px solid var(--secondary);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Timeline Layout */
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 20px;
+}
+
+    .timeline::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        background: var(--secondary);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -1px;
+    }
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background: inherit;
+    width: 50%;
+}
+
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        right: -10px;
+        background-color: var(--primary);
+        border: 4px solid var(--secondary);
+        top: 15px;
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+.left {
+    left: 0;
+    text-align: right;
+}
+
+.right {
+    left: 50%;
+}
+
+    .right::after {
+        left: -10px;
+    }
+
+.content {
+    padding: 20px 30px;
+    background: var(--glass);
+    backdrop-filter: blur(5px);
+    position: relative;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+    .content h2 {
+        color: var(--secondary);
+        margin-bottom: 10px;
+    }
+
+/* Identity Section */
+.identity-grid {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 10%;
+    background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+}
+/* --- Top Class Attractions Styling --- */
+
+.attraction-hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/durban-skyline.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+    .attraction-hero h1 {
+        font-size: 4rem;
+        color: var(--secondary);
+        letter-spacing: 10px;
+        text-transform: uppercase;
+    }
+
+/* The Z-Pattern Row */
+.attraction-row {
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+    gap: 60px;
+    border-bottom: 1px solid var(--glass);
+}
+
+    /* Swap sides for every second row */
+    .attraction-row:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+.attraction-image {
+    flex: 1;
+    position: relative;
+}
+
+    .attraction-image img {
+        width: 100%;
+        border-radius: 20px;
+        filter: grayscale(30%);
+        transition: 0.5s;
+    }
+
+    .attraction-image:hover img {
+        filter: grayscale(0%);
+        transform: scale(1.02);
+    }
+
+.attraction-content {
+    flex: 1;
+}
+
+    .attraction-content h2 {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 20px;
+    }
+
+    .attraction-content p {
+        font-size: 1.1rem;
+        color: #ccc;
+        line-height: 1.8;
+    }
+
+.highlight-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--glass);
+    border-left: 4px solid var(--secondary);
+    font-style: italic;
+}
+
+/* --- Premium Tours Styling --- */
+
+.tours-container {
+    padding: 80px 10%;
+    background: linear-gradient(to bottom, #0a0a0a, #151515);
+}
+
+/* Luxury Pricing Cards */
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.package-card {
+    background: var(--glass);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+    .package-card:hover {
+        border: 1px solid var(--secondary);
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(255, 204, 0, 0.1);
+    }
+
+    .package-card h3 {
+        color: var(--secondary);
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+
+.package-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.package-features {
+    list-style: none;
+    margin-bottom: 30px;
+    color: #ccc;
+    text-align: left;
+}
+
+    .package-features li {
+        margin-bottom: 10px;
+    }
+
+        .package-features li::before {
+            content: "✓ ";
+            color: var(--secondary);
+        }
+
+/* Modern Comparison Table */
+.comparison-section {
+    overflow-x: auto;
+    margin-top: 50px;
+}
+
+.luxury-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--glass);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+    .luxury-table th {
+        background: var(--secondary);
+        color: var(--primary);
+        padding: 20px;
+        text-transform: uppercase;
+    }
+
+    .luxury-table td {
+        padding: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        color: #ddd;
+    }
+
+    .luxury-table tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+/* --- Premium Contact Page Styling --- */
+
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 80px 10%;
+    background: var(--primary);
+}
+
+/* Contact Form Side */
+.contact-form-container {
+    flex: 1.5;
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+    .contact-form-container h2 {
+        color: var(--secondary);
+        margin-bottom: 20px;
+    }
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        color: #bbb;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        color: black;
+        font-family: inherit;
+        transition: 0.3s;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+.submit-btn {
+    background: var(--secondary);
+    color: var(--black);
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+    }
+
+/* Info Sidebar */
+.contact-info-sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--glass);
+    padding: 30px;
+    border-radius: 20px;
+    border-left: 5px solid var(--secondary);
+}
+
+    .info-card h4 {
+        color: var(--secondary);
+        margin-bottom: 10px;
+    }
+
+    .info-card p {
+        color: black;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+/* Specific styling for the location link */
+.map-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-bottom: 1px dashed var(--secondary);
+}
+
+    .map-link:hover {
+        color: white;
+        border-bottom-color: blue;
+    }
